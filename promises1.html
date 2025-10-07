@@ -1,0 +1,26 @@
+<html>
+    <script>
+        function myposts(){
+            fetch("https://jsonplaceholder.typicode.com/posts/3")
+
+            .then(response =>{
+            if(!response.ok)
+            throw Error("server was not accessible");
+                return response.json();
+        })
+            .then(posts =>{
+                document.getElementById("demo").textContent=JSON.stringify(posts,null,2);
+                console.log("the posts are ", posts);
+            })
+            .catch(error => {
+                
+                document.getElementById("demo").textContent="error "+error;
+                console.error("the error is ", err);
+            })
+        }
+        myposts();
+    </script>
+    <body>
+        <p id="demo">loading.....</p>
+    </body>
+</html>

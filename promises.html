@@ -1,0 +1,38 @@
+<html>
+    <body>
+        <p id="demo"></p>
+        <script>
+            function displayy(mes){
+                document.getElementById("demo").innerHTML=mes;
+            }
+          let mypromise=new Promise(function(myresolve,myreject){
+            let x =0;
+            if (x == 0){
+                myresolve("ok");
+            }
+            else{
+                myreject("error");
+            }
+          }  
+        );
+        mypromise.then(
+            function(value) {displayy(value);},
+            function(error){dispalyy(error);}
+        );
+        </script>
+    </body>
+</html>
+//setTimeout
+<html>
+    <body>
+        <p id="demo2"></p>
+        <script>
+            const myprom= new Promise(function(myres){
+                setTimeout(function(){myres("hi What about you!!!")},3000)
+            });
+            myprom.then(function(value){
+                document.getElementById("demo2").innerHTML=value;
+            });
+        </script>
+    </body>
+</html>

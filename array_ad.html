@@ -1,0 +1,24 @@
+<html>
+    <head>
+        Array
+    </head>
+    <p id="demo"></p>
+    <script>
+        const city=["chennai","chengalpatu","tambaram","villupuram","madurai"];
+        const south=["kaniyakumari","theni","pudukottai","theni","tirunelveli"];
+        const state=[["tn","chennai"],["kr","bangalore"],["ker","thiruvanthapuram"]];
+        let n=[1,2,3,4,2,3,34,3,67,65,7,67,6,87,86,87,8,6,5848,3,58,68,75,86,984,2,398,,982,8]
+    
+
+       let a = city.length; b=city.at(2); c=city.join("-"); d=city.unshift("trichy"); h=n.sort(function(a,b){return a-b});l=n.find(fun);m=n.findIndex(fun) 
+       const st=state.flat(); e=city.sort();f=city.reverse(); i=city.indexOf("trichy");j=south.lastIndexOf("theni");k=city.includes("theni");
+        document.getElementById("demo").innerHTML= a+"<br> "+b+"<br>"+ c+"<br>"+city +"<br>"+city.concat(south)+"<br>"+st+"<br>"+e+"<br>"+/*f+*/"<br>"+h+"<br>"+i+"<br>"+j+"<br>"+k+"<br>"+l+"<br>"+m;
+    
+    function fun(value,index,array){
+        return value > 35;
+    }
+    function func(value,index,array){
+        return value < 35;
+    }
+    </script>
+</html>

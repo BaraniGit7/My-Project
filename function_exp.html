@@ -1,0 +1,144 @@
+
+<html>
+    <body>
+        <h2>Functions</h2>
+        //declaration
+        <p id="demo"></p>
+        <script>
+            function add(a,b){
+                return a+b;
+             }
+             document.getElementById("demo").innerHTML="The result of sum is "+add(4,5);
+        </script>
+    </body>
+</html>
+//expression
+<html>
+    <body>
+        <p id="demo1"></p>
+        <script>
+            const x = function (d,f) { 
+                return d*f}
+            //let h = x(7,6);
+            document.getElementById("demo1").innerHTML="the result of multiplication is "+x(12,7);
+        </script>
+    </body>
+</html>
+//parameter
+<html>
+    <body>
+        <p id="demo2"></p>
+        <script>
+            function myfunc(i,k=2){
+                return i**k;
+            }
+            document.getElementById("demo2").innerHTML="The Power of 26 is "+myfunc(26);
+        </script>
+    </body>
+</html>
+//arguments
+<html>
+    <body>
+        <p id="demo3"></p>
+        <script>
+            function sol(){
+                let sum=0;
+                for(i=0;i<arguments.length;i++){
+                    sum+=arguments[i];
+                }
+                return sum;
+            }
+            document.getElementById("demo3").innerHTML="The sum of all numbers is "+sol(1,2,3,4,5,6,7,8,9,10);
+        </script>
+    </body>
+</html>
+//invoking
+<html>
+    <body>
+        <p id="demo4"></p>
+        <script>
+         const myname ={
+            firstname:"Barani",
+            lastname:"Kumar",
+         fullname:function(){  return this.firstname+ " " + this.lastname;
+
+         }
+        }
+         document.getElementById("demo4").innerHTML="I\'m "+myname.fullname(); 
+        </script>
+    </body>
+</html>
+//call
+<html>
+    <body>
+        <p id="demo5"></p>
+        <script>
+            const name={
+                fullname:function(){
+                    return this.Firstname+this.Lastname;
+                }
+            }
+                const name1={
+                    Firstname:"Barani ",
+                    Lastname:"Kumar"
+                }
+                const name2={
+                    Firstname:"Virat ",
+                    Lastname:"Kholi"
+                }
+                const name3={
+                    Firstname:"Rohit ",
+                    Lastname:"Sharma"
+                }
+            
+              document.getElementById("demo5").innerHTML="I\'m "+name.fullname.call(name3);
+        </script>
+    </body>
+</html>
+//apply
+<html>
+    <body>
+        <p id="mtc1"></p>
+        <p id="mtc2"></p>
+        <script>
+            const cricketer={
+              fullname:function(team,city){
+                return this.Firstname+this.Lastname +"   "+team +"  "+city;
+              }
+            }
+              const vk={
+                Firstname:"Virat ",
+                Lastname:"Kholi"
+              }
+              const msd={
+                Firstname:"Ms ",
+                Lastname:"Dhoni"
+              }
+              document.getElementById("mtc1").innerHTML=cricketer.fullname.apply(vk,["Rcb","Bangalore"]);
+              document.getElementById("mtc2").innerHTML=cricketer.fullname.apply(msd,["Csk","Chennai"]);
+            
+        </script>
+    </body>
+</html>
+//bind
+<html>
+    <body>
+        <p id ="mtc3"></p>
+       <script>
+         const k = {
+            Firstname:"Virat ",
+            Lastname:"Kholi",
+         
+            fullname: function(){
+                return this.Firstname+" "+this.Lastname;
+            }  
+         }
+        const hp ={
+            Firstname:"Hardik ",
+            Lastname:"pandya"
+        }
+        let fullname=k.fullname.bind(hp);
+        document.getElementById("mtc3").innerHTML=fullname();
+       </script>
+    </body>
+</html>

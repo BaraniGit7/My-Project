@@ -1,0 +1,32 @@
+<html>
+
+<script>
+    async function myData(a) {
+        try {
+            const rep = await fetch(`https://jsonplaceholder.typicode.com/users/${a}`);
+            if (!rep.ok) {
+                throw error($(rep), "is not accessible");
+            }
+
+            const data = await rep.json();
+           console.log("the data is", data);
+            document.getElementById("demo").textContent=JSON.stringify(data,null,2);
+        }
+        catch (err) {
+            console.error("the error is ", err);
+            document.getElementById("demo").textContent= "error "+ err;
+        }
+    }
+    myData(3
+        
+    );
+</script>
+
+<body>
+
+    <p id="demo">loading....</p>
+
+</body>
+
+
+</html>

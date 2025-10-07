@@ -1,0 +1,60 @@
+<html>
+
+<body>
+    <h2>List Items</h2>
+    <input type="text" id="itemInput" placeholder="Enter new item">
+    <button id="addItemBtn">Add Item</button>
+    <select><option id="itemList"></option> </select> 
+       <!-- List items will be added here by JavaScript -->
+    <script>
+        const itemInput = document.getElementById('itemInput');
+        const addItemBtn = document.getElementById('addItemBtn');
+        const itemList = document.getElementById('itemList');
+
+        // Add event listener for adding items
+        addItemBtn.addEventListener('click', () => {
+            const newItemText = itemInput.value.trim();
+            if(!isNaN(newItemText)||typeof(Symbol())===typeof(newItemText)){
+                alert("Allowed only for characters");
+            }
+            else if(newItemText.length <= 5){
+                alert("invalid input");
+            }
+            else if (newItemText !== '') {
+                const listItem = document.createElement('option');
+                listItem.textContent = newItemText;
+               
+                // Create Edit and Delete buttons
+                const editBtn = document.createElement('button');
+                editBtn.textContent = 'Edit';
+                editBtn.addEventListener('click', () => editItem(listItem));
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = 'Delete';
+                deleteBtn.addEventListener('click', () => deleteItem(listItem));
+
+                listItem.appendChild(editBtn);
+                listItem.appendChild(deleteBtn);
+                itemList.appendChild(listItem);
+
+                itemInput.value = ''; // Clear input field after adding
+            }
+                                                                                                                                                                                                                                                                                                                                                                                            
+        });
+
+        // Function to handle item edit
+        function editItem(listItem) {
+            const newText = prompt('Edit item:', listItem.firstChild.textContent);
+            if (newText !== null && newText.trim() !== '') {
+                listItem.firstChild.textContent = newText.trim(); // Update the list item text
+            }
+        }
+
+        // Function to handle item deletion
+        function deleteItem(listItem) {
+            itemList.removeChild(listItem); // Remove the item from the list
+        }
+    </script>
+</body>
+
+</html>

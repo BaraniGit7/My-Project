@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Option with Edit/Delete</title>
+</head>
+<body>
+  <h2>List Items</h2>
+
+  <!-- Input area -->
+  <input type="text" id="itemInput" placeholder="Enter new item">
+  <button id="addItemBtn">Add Item</button>
+
+  <!-- Dropdown list -->
+  <br><br>
+  <select id="itemList" size="5" style="width: 10px;">
+    <!-- Items will be added here -->
+  </select>
+
+  <!-- Action buttons -->
+  <br><br>
+  <button id="editItemBtn">Edit Selected</button>
+  <button id="deleteItemBtn">Delete Selected</button>
+
+  <script>
+    const itemInput = document.getElementById('itemInput');
+    const addItemBtn = document.getElementById('addItemBtn');
+    const itemList = document.getElementById('itemList');
+    const editItemBtn = document.getElementById('editItemBtn');
+    const deleteItemBtn = document.getElementById('deleteItemBtn');
+
+    // Add item
+    addItemBtn.addEventListener('click', () => {
+      const newItemText = itemInput.value.trim();
+
+      if (!isNaN(newItemText) || typeof Symbol() === typeof newItemText) {
+        alert("Allowed only for characters");
+      } else if (newItemText.length <= 5) {
+        alert("Invalid input (must be more than 5 characters)");
+      } else if (newItemText !== '') {
+        const option = document.createElement('option');
+        option.text = newItemText;
+        itemList.add(option);
+        itemInput.value = '';
+      }
+    });
+
+    // Edit selected item
+    editItemBtn.addEventListener('click', () => {
+      const selectedIndex = itemList.selectedIndex;
+      if (selectedIndex === -1) {
+        alert("Please select an item to edit.");
+        return;
+      }
+
+      const currentText = itemList.options[selectedIndex].text;
+      const newText = prompt("Edit item:", currentText);
+
+      if (newText !== null && newText.trim() !== '') {
+        itemList.options[selectedIndex].text = newText.trim();
+      }
+    });
+
+    // Delete selected item
+    deleteItemBtn.addEventListener('click', () => {
+      const selectedIndex = itemList.selectedIndex;
+      if (selectedIndex === -1) {
+        alert("Please select an item to delete.");
+        return;
+      }
+
+      itemList.remove(selectedIndex);
+    });
+  </script>
+</body>
+</html>

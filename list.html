@@ -1,0 +1,50 @@
+<html>
+	<head>
+		
+	</head>
+    <body>
+        <h2>To_do_list</h2>
+        <div id="demo"></div>
+        <input type="text" id= "myinput" placeholder="text.......">
+        <button onclick="myElement()">add</button>
+        <div><ul id="mylist"></ul></div>
+        <script>
+            const inputbox=document.getElementById("myinput");
+            const lit=document.getElementById("mylist");
+            function myElement(){
+                if(inputbox.value===""){
+                    alert("no text written")
+                }
+                else{
+              	    let li=document.createElement("li");
+                    li.innerHTML=inputbox.value;
+                    lit.appendChild(li);
+										let ed=document.createElement("btn");
+										ed.innerHTML="edit";
+										 ed.onclick = function () {
+                let newValue = prompt("Edit task:", li.firstChild.textContent);
+                if (newValue !== null && newValue.trim() !== "") {
+                    li.firstChild.textContent = newValue;
+                }
+            };
+						li.appendChild(edit);
+
+										let span=document.createElement("span");
+										span.innerHTML="\u00d7";
+										li.appendChild(span);
+                }
+            inputbox.value="";
+            }
+							lit.addEventListener("click",function(d){
+							if(d.target.tagName ==="LI"){
+								d.target.classList.toggle("checked");
+
+							}
+							else if(d.target.tagName ==="SPAN"){
+								d.target.parentElement.remove();
+							}
+							    
+							},false);-->
+        </script>
+    </body>
+</html>

@@ -1,0 +1,30 @@
+
+pipeline {
+    agent any
+        stages {
+            stage('deploy') {
+                steps {
+                 retry(2) {
+                  timeout(time: 2,unit:'MINUTES' ) {
+                      sh 'kubectl create -f 
+                      https://github.com/mgsgoms/myproject/prometheus.yaml'
+                  }
+                 }     
+                }
+            }
+        }
+    }
+pipeline {
+    agent any
+    stages {
+        stage('Deploy') {
+            steps {
+                retry(2) {
+                timeout(time: 2, unit:'MINUTES') {
+                 sh 'kubectl create -f https://github.com/mgsgoms/myproject/prometheus.yaml'
+                    }
+                }
+            }
+        }
+}
+}

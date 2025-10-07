@@ -1,0 +1,64 @@
+<html>
+    <body>
+        <h2>Event Handler</h2>
+        <button id="do">try</button>
+        <script>
+            document.getElementById("do").addEventListener("click",function(){
+           
+                alert("I m Baranikumar");
+            });
+        </script>
+    </body>
+</html>
+<html>
+    <body>
+        <p> second attempt</p>
+        <button id="dem">give </button>
+        <script>
+            document.getElementById("dem").addEventListener("click",myfunc);
+            function myfunc(){
+                alert("hi everyone");
+            }
+        </script>
+    </body>
+</html>
+<html>
+    <body>
+        <p>third attempt</p>
+        <button id="doi">is okay?</button>
+        <script>
+             var x=document.getElementById("doi");
+            x.addEventListener("click",funct);
+            x.addEventListener("click",functi);
+            function funct(){
+                alert("Everything ok");
+            }
+            function functi(){
+                alert("No, not okay")
+            }
+        </script>
+    </body>
+</html>
+<html>
+    <body>
+        <p>four attempt</p>
+        <button id="dem1"> click</button>
+        <p id="demo"></p>
+        <script>
+        const x1=document.getElementById("dem1");
+        x1.addEventListener("mouseover",move);
+        x1.addEventListener("mouseout",outi);
+        x1.addEventListener("click",clicke)
+        function move(){
+            document.getElementById("demo").innerHTML +="moved here! <br>";
+        }
+        function outi(){
+            document.getElementById("demo").innerHTML +="moved out! <br>";
+
+        }
+        function clicke(){
+            document.getElementById("demo").innerHTML +="clicked! <br>";
+        }
+        </script>
+    </body>
+</html>

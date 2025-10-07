@@ -1,0 +1,40 @@
+<html>
+    <body>
+        <p id="demo"></p>
+        <script>
+            setTimeout(function() { myfunc("hi how are you!!!")}, 3000);
+            function myfunc(value){
+                document.getElementById("demo").innerHTML=value;
+            }
+        </script>
+    </body>
+</html>
+///setTimeout
+<html>
+    <body>
+        <p id="demo2"></p>
+        <script>
+            setTimeout(myfunction,4000);
+            function myfunction(){
+            document.getElementById("demo2").innerHTML="I am Fine";
+            }
+        </script>
+    </body>
+</html>
+///setinterval
+
+<html>
+    <body>
+        <p id="demo3"></p>
+        <script>
+            setInterval(mytime, 1000);
+            function mytime(){
+               let  d= new Date();
+                document.getElementById("demo3").innerHTML=
+                d.getHours() +":"+
+                d.getMinutes() +":"+ 
+                d.getSeconds();
+            }
+        </script>
+    </body>
+</html>

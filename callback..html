@@ -1,0 +1,72 @@
+//display
+<html>
+    <body>
+        <p id="demo"></p>
+        <script>
+            function dis(so){
+                document.getElementById("demo").innerHTML="the result is "+so;
+            }
+            function cal(a,b){
+                let sum=a+b;
+                return sum;
+            }
+            let result=cal(4,4);
+            dis(result);
+        </script>
+    </body>
+</html>
+//du
+<html>
+    <body>
+        <p id="demo1"></p>
+        <script>
+            function disp(msg){
+                document.getElementById("demo1").innerHTML="the result is "+msg;
+
+            }
+            function cala(n1,n2,mycall){
+                let mult1=n1*n2;
+                mycall(mult1);
+            }
+            cala(5,6,disp);
+        </script>
+    </body>
+</html>
+//cal
+<html>
+    <body>
+        <p id="demo2"></p>
+        <script>
+            function expo(thee){
+                document.getElementById("demo2").innerHTML="the result is "+thee;
+            }
+            function ans(a1,a2){
+                let que=a1**a2;
+                expo(que);
+            }
+            ans(5,2);
+        </script>
+    </body>
+</html>
+//neg
+<html>
+    <body>
+        <p id="demo5"></p>
+        <script>
+            const n=[1,-2,3,-3,4,-4,5,-5,-6,-2,-1,3,-5,9,8,9]
+            const pos=neg(n,x => x >= 0)
+            document.getElementById("demo5").innerHTML="the result is "+pos;
+            function neg(n,callback){
+                a=[];
+                for(const x of n){
+                    if(callback(x))
+                    {
+                        a.push(x);
+                    }
+                    
+                }
+                return a;
+            }
+        </script>
+    </body>
+</html>

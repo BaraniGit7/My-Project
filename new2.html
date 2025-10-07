@@ -1,0 +1,32 @@
+
+<html>
+  <body>
+    <script>
+      function myFetchData() {
+        const rep = new Promise(function (resolve, reject) {
+          const condition = true; 
+          if (condition) {
+            resolve("ok");
+          } else {
+            reject("not ok");
+          }
+        });
+
+        rep.then(result => {
+          console.log("Custom Promise Result:", result);
+        }).catch(error => {
+          console.error("Custom Promise Error:", error);
+        });
+
+        fetch('https://jsonplaceholder.typicode.com/todos/1')
+          .then(response => response.json())
+          .then(json => console.log("Fetched JSON:", json))
+          .catch(err => console.error("Fetch Error:", err));
+      }
+
+      myFetchData();
+    </script>
+  </body>
+</html>
+
+

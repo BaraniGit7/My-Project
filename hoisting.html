@@ -1,0 +1,42 @@
+<html>
+    <body>
+        <h2> variable hoisting</h2>
+        <p id="result"></p>
+        <script>
+            let x = 2;
+            let y;
+           elem = document.getElementById("result");
+           elem.innerHTML="the value of x is "+x +" "+"the value of y is "+y;
+            //y=10;
+        </script>
+    </body>
+</html> 
+<html>
+    <body>
+        <h2>variable Hoisting@2</h2>
+        <p id="nanoi"></p>
+        <script>
+            let x1= 5;
+               let y1 = 6;
+            let ele = document.getElementById("nanoi");
+            ele.innerHTML = "The value of x is " + x1 + " and the value of y is " + y1;
+         //y1=7;
+        </script>
+    </body>
+</html>
+<html>
+    <body>
+        <h2>function Hoisting@2</h2>
+        <p id="demo"></p>
+        <script>
+         //  myFunction(5);
+
+            function myFunction(y2) {
+                 return y2 * y2;
+        } 
+            let el = document.getElementById("demo");
+            el.innerHTML = myFunction(5);
+         
+        </script>
+    </body>
+</html>

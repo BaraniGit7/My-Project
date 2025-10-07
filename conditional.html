@@ -1,0 +1,23 @@
+<html>
+    <body>
+        <h2>
+            Conditional statements
+        </h2>
+        <p>Examples</p>
+        <p id="demo"></p>
+        <script>
+            const time =new Date().getHours();
+            let welcome;
+            if (time<12){
+                welcome="good morning";
+            }
+            else if(time<16){
+                welcome="good afternoon";
+            }
+            else{
+                welcome="good evening";
+            }
+            document.getElementById("demo").innerHTML= welcome;
+        </script>
+    </body>
+</html>
